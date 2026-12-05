@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAL ACRYLICS · Brandbook</title>
+<style>
+  /* Fuentes oficiales locales (00_Fuentes) */
+  @font-face { font-family:'Cormorant Garamond'; font-weight:400; src:url('../00_Fuentes/CormorantGaramond-Regular.ttf'); }
+  @font-face { font-family:'Cormorant Garamond'; font-weight:500; src:url('../00_Fuentes/CormorantGaramond-Medium.ttf'); }
+  @font-face { font-family:'Cormorant Garamond'; font-weight:600; src:url('../00_Fuentes/CormorantGaramond-SemiBold.ttf'); }
+  @font-face { font-family:'Cormorant Garamond'; font-weight:700; src:url('../00_Fuentes/CormorantGaramond-Bold.ttf'); }
+  @font-face { font-family:'Cormorant Garamond'; font-weight:400; font-style:italic; src:url('../00_Fuentes/CormorantGaramond-Italic.ttf'); }
+  @font-face { font-family:'Montserrat'; font-weight:300; src:url('../00_Fuentes/Montserrat-Light.ttf'); }
+  @font-face { font-family:'Montserrat'; font-weight:400; src:url('../00_Fuentes/Montserrat-Regular.ttf'); }
+  @font-face { font-family:'Montserrat'; font-weight:500; src:url('../00_Fuentes/Montserrat-Medium.ttf'); }
+  @font-face { font-family:'Montserrat'; font-weight:600; src:url('../00_Fuentes/Montserrat-SemiBold.ttf'); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --blush:#FCE4EC; --aura:#F8C8DC; --noir:#1A1A1A; --cream:#FAF7F5; --champ:#D8B4A6; --champ-dk:#9a7466;
+    --serif:'Cormorant Garamond','Bodoni MT',Didot,Georgia,serif;
+    --sans:Montserrat,'Century Gothic','Helvetica Neue',Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#e8e2df; color:var(--noir); font-family:var(--sans); font-size:9.5pt; line-height:1.55; font-variant-numeric:lining-nums; }
+  .page { width:210mm; min-height:297mm; height:297mm; margin:12mm auto; background:var(--cream); position:relative; overflow:hidden;
+          padding:20mm 18mm 22mm; box-shadow:0 6px 40px rgba(0,0,0,.12); page-break-after:always; break-after:page; }
+  .page:last-child { page-break-after:auto; break-after:auto; }
+  .folio { position:absolute; left:18mm; right:18mm; bottom:10mm; display:flex; justify-content:space-between;
+           font-size:6.5pt; letter-spacing:.3em; text-transform:uppercase; color:var(--champ-dk); border-top:.5pt solid var(--champ); padding-top:3mm; }
+  .kicker { font-size:7pt; letter-spacing:.35em; text-transform:uppercase; color:var(--champ-dk); font-weight:500; margin:0 0 3mm; }
+  h1,h2,h3 { font-family:var(--serif); font-weight:500; margin:0; }
+  h2 { font-size:30pt; line-height:1.05; letter-spacing:.02em; margin-bottom:8mm; max-width:135mm; }
+  h2 em { font-style:italic; color:var(--champ-dk); }
+  h3 { font-size:14pt; letter-spacing:.06em; text-transform:uppercase; margin:0 0 2.5mm; }
+  p { margin:0 0 3mm; }
+  .num { font-family:var(--serif); font-size:90pt; line-height:.8; color:var(--blush); position:absolute; right:16mm; top:14mm; -webkit-text-stroke:.6pt var(--champ); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:7mm; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; }
+  .card { background:#fff; border:.5pt solid #eadbd5; padding:5mm; }
+  .card.blush { background:var(--blush); border-color:transparent; }
+  .rule { border:0; border-top:.6pt solid var(--champ); margin:6mm 0; }
+  table { width:100%; border-collapse:collapse; font-size:8.5pt; }
+  th { background:var(--noir); color:var(--cream); font-weight:500; letter-spacing:.15em; text-transform:uppercase; font-size:6.8pt; text-align:left; padding:2.5mm 3mm; }
+  td { padding:2.4mm 3mm; border-bottom:.5pt solid #eadbd5; vertical-align:top; }
+  td:first-child { font-weight:600; }
+  ul { margin:0; padding-left:4.5mm; } li { margin-bottom:1.5mm; }
+  .pull { font-family:var(--serif); font-style:italic; font-size:19pt; line-height:1.3; border-left:2pt solid var(--champ); padding-left:6mm; margin:6mm 0; }
+
+  /* Portada */
+  .cover { background:radial-gradient(ellipse at 50% 42%, var(--aura) 0%, var(--blush) 45%, var(--cream) 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .cover img { width:120mm; }
+  .cover .ed { position:absolute; top:18mm; left:0; right:0; font-size:7pt; letter-spacing:.5em; text-transform:uppercase; }
+  .cover .slogan { font-family:var(--serif); font-style:italic; font-size:18pt; margin-top:4mm; }
+  .cover .bottom { position:absolute; bottom:18mm; left:0; right:0; font-size:7pt; letter-spacing:.4em; text-transform:uppercase; color:var(--champ-dk); }
+
+  /* Logos */
+  .logo-tile { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; border:.5pt solid #eadbd5; }
+  .logo-tile img { width:78%; }
+  .logo-tile.wide { aspect-ratio:auto; height:42mm; grid-column:span 2; } .logo-tile.wide img { width:72%; }
+  .cap { font-size:6.8pt; letter-spacing:.2em; text-transform:uppercase; margin-top:2mm; color:var(--champ-dk); }
+
+  /* Construccion */
+  .clear { position:relative; background:#fff; border:.5pt solid #eadbd5; height:78mm; display:flex; align-items:center; justify-content:center; }
+  .clear .box { position:relative; padding:9mm; outline:.6pt dashed var(--champ-dk); background:repeating-linear-gradient(45deg, transparent 0 3px, rgba(216,180,166,.18) 3px 6px); }
+  .clear .box img { display:block; width:110mm; background:var(--cream); }
+  .clear .x { position:absolute; font-size:7pt; letter-spacing:.2em; color:var(--champ-dk); font-weight:600; }
+  .mins { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:6mm; text-align:center; }
+  .mins .m { background:#fff; border:.5pt solid #eadbd5; padding:4mm 2mm; height:42mm; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3mm; font-size:7pt; }
+
+  /* Color */
+  .swatch { border:.5pt solid #eadbd5; background:#fff; }
+  .swatch .chip { height:42mm; display:flex; align-items:flex-end; padding:4mm; font-family:var(--serif); font-size:16pt; }
+  .swatch .data { padding:4mm; font-family:Consolas,'Courier New',monospace; font-size:7.6pt; line-height:1.7; }
+  .ratio { display:flex; height:9mm; margin-top:7mm; border:.5pt solid #eadbd5; }
+  .ratio div { display:flex; align-items:center; justify-content:center; font-size:6.8pt; letter-spacing:.2em; }
+
+  /* Tipografia */
+  .spec-serif { font-family:var(--serif); font-size:54pt; line-height:1; }
+  .spec-sans { font-family:var(--sans); font-size:40pt; font-weight:300; line-height:1; }
+  .alphabet { font-size:12pt; letter-spacing:.12em; margin:3mm 0 5mm; word-break:break-all; }
+
+  /* Usos */
+  .use { background:#fff; border:.5pt solid #eadbd5; }
+  .use.ok { border-top:3pt solid #4f7d5a; } .use.no { border-top:3pt solid #b3413b; }
+  .use .demo { height:30mm; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .use .demo img { height:20mm; }
+  .use .t { padding:3mm 4mm 4mm; font-size:7.8pt; }
+  .use .t b { display:block; font-size:7pt; letter-spacing:.18em; text-transform:uppercase; margin-bottom:1mm; }
+
+  /* Aplicaciones */
+  .app { background:#fff; border:.5pt solid #eadbd5; padding:4mm; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .app img { max-width:100%; max-height:44mm; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+
+  .hint { text-align:center; font-size:12px; color:#6b6b6b; margin:16px 16px 0; }
+  @media print {
+    html,body { background:none; }
+    .page { margin:0; box-shadow:none; }
+    .hint { display:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  @media screen and (max-width:820px) {
+    .page { width:auto; height:auto; min-height:0; margin:16px; padding:28px 16px 48px; }
+    .grid2,.grid3,.mins { grid-template-columns:1fr; }
+    .logo-tile.wide { grid-column:auto; }
+    .clear .box img { width:100%; }
+    h2 { font-size:24pt; }
+  }
+</style>
+</head>
+<body>
+<p class="hint">Para exportar a PDF: Ctrl+P → Destino «Guardar como PDF» → Tamaño A4 → Márgenes «Ninguno» → activar «Gráficos de fondo».</p>
+
+<!-- 01 PORTADA -->
+<section class="page cover">
+  <div class="ed">Manual de marca · Edición 2026</div>
+  <img src="../01_Logos/Vectorial/logo_principal_transparente.svg" alt="VAL ACRYLICS Nail Studio">
+  <div class="slogan">El arte de la precisión en tus manos</div>
+  <div class="bottom">Luxury Acrylics &amp; Bespoke Nail Studio</div>
+</section>
+
+<!-- 02 ADN -->
+<section class="page">
+  <div class="num">01</div>
+  <p class="kicker">Sección 01 · Estrategia</p>
+  <h2>El ADN <em>de la marca</em></h2>
+  <div class="grid2">
+    <div class="card blush"><h3>Propósito</h3><p>Elevar la seguridad, presencia y autoexpresión de cada clienta mediante arquitectura de uñas en acrílico de alta precisión, combinando arte editorial con salud e higiene clínica.</p></div>
+    <div class="card"><h3>Posicionamiento</h3><p>Frente a los salones masivos de baja durabilidad, VAL ACRYLICS es un <em>Boutique Nail Studio</em> especializado en estructuras perfectas, sellado impecable de cutícula y atención personalizada sin prisas.</p></div>
+  </div>
+  <div class="pull">«Para mujeres que quieren unas manos impecables que hablen por ellas: arquitectura de precisión y un ritual de autocuidado sin prisas.»</div>
+  <div class="grid3">
+    <div class="card"><h3>Bioseguridad</h3><p>Esterilización de grado hospitalario y cuidado íntegro de la placa ungueal natural.</p></div>
+    <div class="card"><h3>Excelencia</h3><p>Ápices balanceados, simetría milimétrica y retención garantizada de más de 21 días.</p></div>
+    <div class="card"><h3>Sofisticación</h3><p>Ambiente de calma, estética <em>clean luxury</em> y trato cálido y accesible.</p></div>
+  </div>
+  <hr class="rule">
+  <div class="grid2">
+    <div>
+      <p class="kicker">Buyer persona</p>
+      <h3 style="text-transform:none;font-size:18pt">«Sofía, la profesional esteta»</h3>
+      <ul>
+        <li><b>Perfil:</b> mujer de 20 a 42 años; universitaria, profesionista o creadora de contenido; ingreso medio a medio-alto.</li>
+        <li><b>Dolores:</b> cutícula lastimada, acrílico que se levanta en una semana, uñas gruesas.</li>
+        <li><b>Motivación:</b> proyectar limpieza y estatus; dos horas de desconexión VIP.</li>
+        <li><b>Canales:</b> Instagram, WhatsApp Business, recomendación.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Arquetipos</p>
+      <h3>El Creador · 60 %</h3><p>Perfeccionista, técnico, innovador en <em>nail art</em> y diseño escultural.</p>
+      <h3>El Amante / Esteta · 40 %</h3><p>Sensorial, delicado, enfocado en el ritual del autocuidado y el mimo personal.</p>
+    </div>
+  </div>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>02</span></div>
+</section>
+
+<!-- 03 LOGOS -->
+<section class="page">
+  <div class="num">02</div>
+  <p class="kicker">Sección 02 · Identidad visual</p>
+  <h2>Sistema <em>de logotipo</em></h2>
+  <p style="max-width:140mm">Un monograma <b>VA en ligadura</b>: el asta fina de la V es también el asta izquierda de la A. Tiene remates didone y una barra caligráfica que firma la pieza. Son cinco versiones oficiales para cualquier soporte.</p>
+  <div class="grid3" style="margin-top:6mm">
+    <div><div class="logo-tile" style="background:var(--cream)"><img src="../01_Logos/Vectorial/logo_principal_blush.svg" alt=""></div><div class="cap">A · Isologo principal Blush</div></div>
+    <div><div class="logo-tile" style="background:var(--blush)"><img src="../01_Logos/Vectorial/logo_principal_transparente.svg" alt=""></div><div class="cap">B · Isologo transparente</div></div>
+    <div><div class="logo-tile" style="background:#fff"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" alt="" style="width:55%"></div><div class="cap">D · Monograma VA</div></div>
+    <div style="grid-column:span 2"><div class="logo-tile wide" style="background:#fff"><img src="../01_Logos/Vectorial/logo_horizontal.svg" alt=""></div><div class="cap">C · Horizontal (web, firma, membrete)</div></div>
+    <div><div class="logo-tile" style="background:var(--noir);height:42mm;aspect-ratio:auto"><img src="../01_Logos/Vectorial/logo_version_negativa_oro.svg" alt="" style="width:62%"></div><div class="cap">E · Negativo Rose Champagne</div></div>
+  </div>
+  <hr class="rule">
+  <div class="grid2">
+    <div><h3>Construcción</h3><ul>
+      <li>Retícula de 200 × 200 u.</li>
+      <li>Asta gruesa de 24 u (<b>unidad X</b>); asta fina de 5,5 u; contraste ≈ 1 : 4,4.</li>
+      <li>Remates de 2,6 u; barra caligráfica de 2,4 u con terminales redondas.</li></ul></div>
+    <div><h3>Monogramas</h3><p>Versiones noir, champagne, cream, blush y sello circular, más <code>favicon.ico</code>, en <code>01_Logos/Monogramas/</code>.</p></div>
+  </div>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>03</span></div>
+</section>
+
+<!-- 04 AISLAMIENTO -->
+<section class="page">
+  <div class="num">03</div>
+  <p class="kicker">Sección 03 · Normativa</p>
+  <h2>Área de aislamiento <em>y tamaños mínimos</em></h2>
+  <p style="max-width:150mm">La <b>unidad X</b> equivale al ancho del asta gruesa de la «V». Alrededor del logotipo debe quedar libre <b>1X</b> por los cuatro lados; en impresos se recomienda <b>2X</b> respecto al corte.</p>
+  <div class="clear">
+    <div class="box">
+      <span class="x" style="top:2.5mm;left:50%;transform:translateX(-50%)">1X</span>
+      <span class="x" style="bottom:2.5mm;left:50%;transform:translateX(-50%)">1X</span>
+      <span class="x" style="left:2mm;top:50%;transform:translateY(-50%)">1X</span>
+      <span class="x" style="right:2mm;top:50%;transform:translateY(-50%)">1X</span>
+      <img src="../01_Logos/Vectorial/logo_horizontal.svg" alt="">
+    </div>
+  </div>
+  <div class="mins">
+    <div class="m"><img src="../01_Logos/Vectorial/logo_principal_blush.svg" style="width:25mm" alt=""><span><b>Isologo</b><br>25 mm · 120 px</span></div>
+    <div class="m"><img src="../01_Logos/Vectorial/logo_horizontal.svg" style="width:35mm" alt=""><span><b>Horizontal</b><br>35 mm · 160 px</span></div>
+    <div class="m"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" style="width:12mm" alt=""><span><b>Monograma</b><br>12 mm · 48 px</span></div>
+    <div class="m"><img src="../01_Logos/Monogramas/monograma_va_sello_circular.svg" style="width:6mm" alt=""><span><b>Favicon</b><br>6 mm · 16 px</span></div>
+  </div>
+  <p style="margin-top:6mm">Por debajo de estos tamaños se usa solo el monograma, porque el texto «NAIL STUDIO» deja de ser legible.</p>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>04</span></div>
+</section>
+
+<!-- 05 COLOR -->
+<section class="page">
+  <div class="num">04</div>
+  <p class="kicker">Sección 04 · Color</p>
+  <h2>Paleta <em>cromática</em></h2>
+  <div class="grid2" style="grid-template-columns:repeat(4,1fr);gap:4mm">
+    <div class="swatch"><div class="chip" style="background:#FCE4EC">Blush Rose</div><div class="data">HEX #FCE4EC<br>RGB 252 228 236<br>CMYK 0 10 6 1<br>PANTONE 705 C</div></div>
+    <div class="swatch"><div class="chip" style="background:#1A1A1A;color:#FAF7F5">Pure Noir</div><div class="data">HEX #1A1A1A<br>RGB 26 26 26<br>CMYK 0 0 0 90<br>PANTONE Black 6 C</div></div>
+    <div class="swatch"><div class="chip" style="background:#FAF7F5">Soft Cream</div><div class="data">HEX #FAF7F5<br>RGB 250 247 245<br>CMYK 0 1 2 2<br>PANTONE 9180 C</div></div>
+    <div class="swatch"><div class="chip" style="background:#D8B4A6">Rose Champagne</div><div class="data">HEX #D8B4A6<br>RGB 216 180 166<br>CMYK 0 16 23 15<br>PANTONE 4060 C · foil</div></div>
+  </div>
+  <div class="ratio">
+    <div style="flex:60;background:linear-gradient(90deg,var(--blush),var(--cream))">BLUSH / CREAM 60 %</div>
+    <div style="flex:30;background:var(--noir);color:var(--cream)">NOIR 30 %</div>
+    <div style="flex:10;background:var(--champ)">10 %</div>
+  </div>
+  <hr class="rule">
+  <div class="grid2">
+    <div><h3>Degradado Aura</h3><div style="height:30mm;background:radial-gradient(ellipse at center,#F8C8DC 0%,#FCE4EC 55%,#FAF7F5 100%);border:.5pt solid #eadbd5"></div>
+      <p style="margin-top:2mm;font-size:8pt">Va de #F8C8DC (centro) a #FCE4EC y #FAF7F5. Se usa en historias, highlights y banners.</p></div>
+    <div><h3>Contraste</h3><ul>
+      <li>✓ Noir sobre Blush o Cream</li><li>✓ Champagne o Cream sobre Noir</li>
+      <li>✗ Champagne o Cream como texto sobre Blush</li></ul>
+      <p style="font-size:8pt;color:var(--champ-dk);margin-top:3mm">Las referencias Pantone son aproximadas: valídalas con una guía física Pantone Formula Guide y una prueba de imprenta.</p></div>
+  </div>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>05</span></div>
+</section>
+
+<!-- 06 TIPOGRAFIA -->
+<section class="page">
+  <div class="num">05</div>
+  <p class="kicker">Sección 05 · Tipografía</p>
+  <h2>Sistema <em>tipográfico</em></h2>
+  <div class="card" style="margin-bottom:6mm">
+    <p class="kicker">Primaria · Display</p>
+    <div class="spec-serif">Cormorant Garamond</div>
+    <div class="alphabet" style="font-family:var(--serif)">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ · abcdefghijklmnñopqrstuvwxyz · 0123456789</div>
+    <p>Logotipo, titulares y eslogan. Pesos 400 / 500 / Italic. Para piezas solo en mayúsculas puede usarse <b style="font-family:Cinzel,var(--serif)">Cinzel</b>. Alternativas: Bodoni MT, Didot, Georgia.</p>
+  </div>
+  <div class="card" style="margin-bottom:6mm">
+    <p class="kicker">Secundaria · Texto e interfaz</p>
+    <div class="spec-sans">Montserrat</div>
+    <div class="alphabet">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ · abcdefghijklmnñopqrstuvwxyz · 0123456789</div>
+    <p>Cuerpo, precios, subtítulos y datos de contacto. Pesos 300 / 400 / 500 / 600. Alternativas: Century Gothic, Helvetica, Arial.</p>
+  </div>
+  <table>
+    <tr><th>Nivel</th><th>Ejemplo</th><th>Especificación</th></tr>
+    <tr><td>H1 · Título</td><td style="font-family:var(--serif);font-size:16pt;letter-spacing:.12em;font-weight:400">FULL SET ESCULTURAL</td><td>Cormorant · 18–24 pt · tracking +120</td></tr>
+    <tr><td>H2 · Categoría</td><td style="font-weight:500;letter-spacing:.22em;font-size:8pt">ESTRUCTURA &amp; NIVELACIÓN</td><td>Montserrat Medium · 9–11 pt · +220</td></tr>
+    <tr><td>Cuerpo</td><td style="font-weight:400">Incluye manicura combinada profunda y diseño a un tono.</td><td>Montserrat Regular · 9,5–10,5 pt · 1,45</td></tr>
+    <tr><td>Eslogan</td><td style="font-family:var(--serif);font-style:italic;font-size:13pt;font-weight:400">El arte de la precisión en tus manos</td><td>Cormorant Italic · 11–14 pt</td></tr>
+  </table>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>06</span></div>
+</section>
+
+<!-- 07 USOS -->
+<section class="page">
+  <div class="num">06</div>
+  <p class="kicker">Sección 06 · Normativa</p>
+  <h2>Usos correctos <em>e incorrectos</em></h2>
+  <div class="grid3">
+    <div class="use ok"><div class="demo" style="background:var(--blush)"><img src="../01_Logos/Vectorial/logo_horizontal.svg" style="height:14mm" alt=""></div><div class="t"><b>✓ Oficial</b>Noir sobre Blush Rose o Soft Cream.</div></div>
+    <div class="use ok"><div class="demo" style="background:var(--noir)"><img src="../01_Logos/Monogramas/monograma_va_champagne.svg" alt=""></div><div class="t"><b>✓ Lujo / nocturno</b>Champagne o Cream sobre Noir mate.</div></div>
+    <div class="use ok"><div class="demo" style="background:linear-gradient(135deg,#efe3dc,#f7efeb)"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" style="height:12mm;margin:12mm 0 0 30mm" alt=""></div><div class="t"><b>✓ Marca de agua</b>Monograma en una esquina sobre fotos claras.</div></div>
+    <div class="use no"><div class="demo" style="background:var(--blush)"><img src="../01_Logos/Monogramas/monograma_va_champagne.svg" alt=""></div><div class="t"><b>✗ Bajo contraste</b>Champagne o Cream sobre Blush.</div></div>
+    <div class="use no"><div class="demo" style="background:#fff"><img src="../01_Logos/Vectorial/logo_horizontal.svg" style="height:12mm;transform:scaleX(1.5) scaleY(.8)" alt=""></div><div class="t"><b>✗ Deformación</b>No estirar, comprimir ni rotar.</div></div>
+    <div class="use no"><div class="demo" style="background:linear-gradient(135deg,#5a3a33,#1f1514)"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" alt=""></div><div class="t"><b>✗ Fondo saturado</b>Logo negro sobre fotos oscuras o complejas.</div></div>
+    <div class="use no"><div class="demo" style="background:#fff"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" style="filter:drop-shadow(3px 4px 2px rgba(0,0,0,.5))" alt=""></div><div class="t"><b>✗ Efectos</b>Sin sombras, biseles, contornos ni brillos.</div></div>
+    <div class="use no"><div class="demo" style="background:#fff"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" style="filter:invert(27%) sepia(95%) saturate(4000%) hue-rotate(310deg)" alt=""></div><div class="t"><b>✗ Color fuera de paleta</b>Sin fucsia, neón ni dorado amarillo.</div></div>
+    <div class="use no"><div class="demo" style="background:#fff"><img src="../01_Logos/Vectorial/logo_monograma_va.svg" style="transform:rotate(-18deg)" alt=""></div><div class="t"><b>✗ Rotación</b>El monograma siempre en posición vertical.</div></div>
+  </div>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>07</span></div>
+</section>
+
+<!-- 08 APLICACIONES -->
+<section class="page">
+  <div class="num">07</div>
+  <p class="kicker">Sección 07 · Aplicaciones</p>
+  <h2>Puntos <em>de contacto</em></h2>
+  <div class="grid2" style="gap:4mm">
+    <div class="app"><img src="../03_Papeleria/tarjeta_presentacion_frente.svg" style="width:70mm" alt=""><div class="cap">Tarjeta 90 × 50 mm · frente</div></div>
+    <div class="app"><img src="../03_Papeleria/tarjeta_presentacion_vuelta.svg" style="width:70mm" alt=""><div class="cap">Tarjeta · vuelta</div></div>
+    <div class="app"><img src="../03_Papeleria/tarjeta_lealtad_10_citas.svg" style="width:70mm" alt=""><div class="cap">Lealtad · 10 citas</div></div>
+    <div class="app"><img src="../05_Packaging/etiqueta_gotero_cuticula.svg" style="width:45mm" alt=""><div class="cap">Etiqueta gotero 40 × 25 mm</div></div>
+    <div class="app"><img src="../05_Packaging/tarjeta_aftercare_cuidados.svg" style="width:52mm" alt=""><div class="cap">Aftercare 10 × 10 cm</div></div>
+    <div class="app" style="flex-direction:row;gap:3mm;flex-wrap:wrap">
+      <img src="../04_Redes_Sociales/highlight_precios.svg" style="width:11mm" alt="">
+      <img src="../04_Redes_Sociales/highlight_citas.svg" style="width:11mm" alt="">
+      <img src="../04_Redes_Sociales/highlight_cuidados.svg" style="width:11mm" alt="">
+      <img src="../04_Redes_Sociales/highlight_resenas.svg" style="width:11mm" alt="">
+      <img src="../04_Redes_Sociales/highlight_ubicacion.svg" style="width:11mm" alt="">
+      <div class="cap" style="width:100%;text-align:center">Highlights Instagram 1080 × 1920</div></div>
+  </div>
+  <hr class="rule" style="margin:4mm 0">
+  <table>
+    <tr><th>Carpeta</th><th>Contenido</th><th>Formato</th></tr>
+    <tr><td>01_Logos</td><td>5 maestros, PNG 2000/1080/512, JPG sobre 3 fondos, monogramas y favicon</td><td>SVG · PNG · JPG · ICO · 300 ppp</td></tr>
+    <tr><td>03 / 05</td><td>Papelería y packaging al tamaño de corte</td><td>SVG · PDF vectorial · PNG 300 ppp</td></tr>
+    <tr><td>04 / 06</td><td>Highlights, avatar, plantilla de precios, banner y firma de correo</td><td>SVG · PNG · HTML</td></tr>
+  </table>
+  <div class="folio"><span>VAL ACRYLICS · Brandbook</span><span>08</span></div>
+</section>
+</body>
+</html>

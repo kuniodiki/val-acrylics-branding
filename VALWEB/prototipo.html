@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAL ACRYLICS — Prototipo Web App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#FCE4EC',
+                        noir: '#1A1A1A',
+                        cream: '#FAF7F5',
+                        champagne: '#D8B4A6',
+                        champagneDark: '#B89080'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FAF7F5;
+            color: #1A1A1A;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .tab-active {
+            background-color: #1A1A1A;
+            color: #FAF7F5;
+        }
+
+        .slot-active {
+            background-color: #1A1A1A !important;
+            color: #FAF7F5 !important;
+            border-color: #1A1A1A !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra de cambio de pantalla (Prototipo Switcher) -->
+    <div
+        class="bg-noir text-white px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 sticky top-0 z-50 shadow-md">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-medium tracking-wider uppercase text-[11px] text-blush">Prototipo Interactivo · Stack:
+                Netlify + Supabase</span>
+        </div>
+        <div class="flex gap-1.5 bg-white/10 p-1 rounded-lg">
+            <button onclick="switchScreen('catalogo')" id="btn-catalogo"
+                class="px-3 py-1.5 rounded-md font-medium transition text-[11px] bg-blush text-noir">1. Web Pública &
+                Catálogo</button>
+            <button onclick="switchScreen('agenda')" id="btn-agenda"
+                class="px-3 py-1.5 rounded-md font-medium transition text-[11px] text-white hover:bg-white/10">2.
+                Agendador + Pago SPEI</button>
+            <button onclick="switchScreen('admin')" id="btn-admin"
+                class="px-3 py-1.5 rounded-md font-medium transition text-[11px] text-white hover:bg-white/10">3. Panel
+                de Raily (Admin)</button>
+        </div>
+    </div>
+
+    <!-- Header oficial de la marca -->
+    <header class="bg-cream border-b border-champagne/30 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div
+                class="w-11 h-11 rounded-full bg-blush flex flex-col items-center justify-center border border-champagne/40 shadow-sm">
+                <span class="font-editorial text-xl font-semibold leading-none tracking-tighter text-noir">VA</span>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-semibold tracking-widest uppercase leading-none">Val Acrylics</h1>
+                <p class="text-[9px] tracking-[0.28em] uppercase text-neutral-500 mt-0.5">Nail Studio · Poza Rica</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+            <button onclick="switchScreen('catalogo')"
+                class="hidden sm:inline-block hover:text-champagneDark transition">Catálogo de Raily</button>
+            <button onclick="switchScreen('agenda')"
+                class="bg-noir text-cream px-4 py-2.5 rounded-full text-[11px] tracking-wider uppercase font-medium hover:bg-neutral-800 transition shadow-sm">Agendar
+                Cita</button>
+        </div>
+    </header>
+
+    <!-- ==================== PANTALLA 1: CATÁLOGO INTERACTIVO ==================== -->
+    <main id="screen-catalogo" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-10">
+        <!-- Hero -->
+        <section
+            class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-blush via-blush/60 to-cream border border-champagne/30 p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-4 max-w-lg">
+                <span
+                    class="inline-block text-[10px] tracking-[0.25em] uppercase bg-white/80 px-3 py-1 rounded-full text-noir font-medium border border-champagne/30">By
+                    Raily · Nail Artist</span>
+                <h2 class="text-3xl md:text-5xl font-semibold leading-tight text-noir">El arte de cuidar cada detalle en
+                    tus manos.</h2>
+                <p class="text-xs md:text-sm text-neutral-600 leading-relaxed">Elige tu diseño favorito directamente del
+                    catálogo de Raily o arma tu servicio a medida. Agenda en tiempo real sincronizado con disponibilidad
+                    oficial.</p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <button onclick="switchScreen('agenda')"
+                        class="bg-noir text-white px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium hover:opacity-90 transition">Reservar
+                        desde cero</button>
+                    <a href="#galeria"
+                        class="bg-white text-noir border border-noir/20 px-5 py-3 rounded-full text-xs uppercase tracking-widest font-medium hover:bg-blush/40 transition">Ver
+                        Diseños ↓</a>
+                </div>
+            </div>
+            <!-- Tarjeta flotante de lealtad rápida -->
+            <div
+                class="bg-white/90 backdrop-blur p-5 rounded-2xl border border-champagne/40 shadow-sm w-full md:w-72 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">Wallet de
+                        Lealtad</span>
+                    <span class="text-xs font-editorial italic text-champagneDark">10% OFF en tu 5ª cita</span>
+                </div>
+                <p class="text-xs text-neutral-600">Ingresa tu WhatsApp al agendar y acumula sellos digitales
+                    automáticamente.</p>
+                <div class="grid grid-cols-5 gap-1.5 pt-1">
+                    <div
+                        class="h-8 rounded-full bg-blush border border-champagne flex items-center justify-center text-[10px] font-bold">
+                        VA</div>
+                    <div
+                        class="h-8 rounded-full bg-blush border border-champagne flex items-center justify-center text-[10px] font-bold">
+                        VA</div>
+                    <div
+                        class="h-8 rounded-full bg-blush border border-champagne flex items-center justify-center text-[10px] font-bold">
+                        VA</div>
+                    <div
+                        class="h-8 rounded-full bg-cream border border-dashed border-champagne flex items-center justify-center text-[10px] text-neutral-400">
+                        4</div>
+                    <div
+                        class="h-8 rounded-full bg-noir text-blush flex items-center justify-center text-[9px] font-semibold">
+                        ★</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo con botón "Agendar este diseño" -->
+        <section id="galeria" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-champagne/30 pb-3">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-champagneDark font-semibold">Portafolio
+                        Real · Supabase Storage</span>
+                    <h3 class="text-2xl md:text-3xl font-semibold">Diseños creados por Raily</h3>
+                </div>
+                <p class="text-xs text-neutral-500">Haz clic en <strong class="text-noir">"Quiero este set"</strong>
+                    para pre-cargar duración y costo en tu cita.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-champagne/30 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div
+                        class="h-52 bg-gradient-to-br from-blush via-rose-100 to-champagne/40 relative flex items-center justify-center p-6">
+                        <span
+                            class="absolute top-3 left-3 bg-noir/80 text-white text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">Acrílico
+                            Escultural</span>
+                        <span
+                            class="absolute top-3 right-3 bg-white/90 text-noir text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">⏱
+                            2.5 hrs</span>
+                        <div class="text-center space-y-1">
+                            <div
+                                class="w-16 h-16 rounded-full bg-white/80 mx-auto flex items-center justify-center font-editorial text-2xl border border-champagne">
+                                01</div>
+                            <p class="text-[11px] uppercase tracking-widest text-noir/70 font-medium">Foto real del set
+                                en Supabase</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-editorial text-xl font-semibold">French Almond & Chrome</h4>
+                                <span class="text-sm font-semibold text-noir">$480</span>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1">Almendrado #2 en acrílico cover rose con punta
+                                blanca lechosa y efecto aurora sutil.</p>
+                        </div>
+                        <button onclick="selectDesign('French Almond & Chrome (Largo #2)', 480, '2 hrs 30 min')"
+                            class="w-full bg-blush hover:bg-champagne/40 text-noir font-semibold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 border border-champagne/50">
+                            <span>✨ Quiero este diseño</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-champagne/30 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div
+                        class="h-52 bg-gradient-to-br from-stone-200 via-blush/50 to-amber-100/50 relative flex items-center justify-center p-6">
+                        <span
+                            class="absolute top-3 left-3 bg-noir/80 text-white text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">Nail
+                            Art 3D & Relieve</span>
+                        <span
+                            class="absolute top-3 right-3 bg-white/90 text-noir text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">⏱
+                            3.0 hrs</span>
+                        <div class="text-center space-y-1">
+                            <div
+                                class="w-16 h-16 rounded-full bg-white/80 mx-auto flex items-center justify-center font-editorial text-2xl border border-champagne">
+                                02</div>
+                            <p class="text-[11px] uppercase tracking-widest text-noir/70 font-medium">Foto real del set
+                                en Supabase</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-editorial text-xl font-semibold">Rose Gold Editorial</h4>
+                                <span class="text-sm font-semibold text-noir">$550</span>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1">Estructura coffin #3 con encapsulado en hoja de oro
+                                rosa, gel sólido y cristales.</p>
+                        </div>
+                        <button onclick="selectDesign('Rose Gold Editorial (Coffin #3)', 550, '3 hrs 00 min')"
+                            class="w-full bg-blush hover:bg-champagne/40 text-noir font-semibold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 border border-champagne/50">
+                            <span>✨ Quiero este diseño</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-champagne/30 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div
+                        class="h-52 bg-gradient-to-br from-cream via-pink-100/70 to-stone-100 relative flex items-center justify-center p-6">
+                        <span
+                            class="absolute top-3 left-3 bg-noir/80 text-white text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">Clean
+                            Girl / Natural</span>
+                        <span
+                            class="absolute top-3 right-3 bg-white/90 text-noir text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">⏱
+                            1.5 hrs</span>
+                        <div class="text-center space-y-1">
+                            <div
+                                class="w-16 h-16 rounded-full bg-white/80 mx-auto flex items-center justify-center font-editorial text-2xl border border-champagne">
+                                03</div>
+                            <p class="text-[11px] uppercase tracking-widest text-noir/70 font-medium">Foto real del set
+                                en Supabase</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-editorial text-xl font-semibold">Baño de Acrílico Milky</h4>
+                                <span class="text-sm font-semibold text-noir">$360</span>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1">Nivelación sobre uña natural con manicura rusa
+                                profunda y tono milky pink.</p>
+                        </div>
+                        <button onclick="selectDesign('Baño de Acrílico Milky + Manicura', 360, '1 hr 30 min')"
+                            class="w-full bg-blush hover:bg-champagne/40 text-noir font-semibold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 border border-champagne/50">
+                            <span>✨ Quiero este diseño</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PANTALLA 2: AGENDADOR Y SUBIDA DE COMPROBANTE ==================== -->
+    <main id="screen-agenda" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+        <div class="bg-white rounded-3xl border border-champagne/40 shadow-sm overflow-hidden">
+            <div
+                class="bg-blush/60 px-6 py-5 border-b border-champagne/30 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-noir/70 font-semibold">Sincronizado con
+                        Google Calendar de Raily</span>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-noir">Reserva tu Cita</h2>
+                </div>
+                <div class="bg-white px-4 py-2 rounded-xl border border-champagne/40 text-right">
+                    <p class="text-[10px] uppercase tracking-wider text-neutral-500">Diseño / Servicio elegido</p>
+                    <p id="selected-service-label" class="text-xs font-semibold text-noir">French Almond & Chrome (Largo
+                        #2)</p>
+                    <p id="selected-service-meta" class="text-[11px] text-champagneDark font-medium">Total est: $480 MXN
+                        · Duración: 2 hrs 30 min</p>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Columna Izquierda: Extras y Horario -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-2">1. ¿Necesitas retiro o
+                            algún extra?</label>
+                        <div class="space-y-2 text-xs">
+                            <label
+                                class="flex items-center justify-between p-3 rounded-xl border border-neutral-200 hover:border-champagne cursor-pointer bg-cream/40">
+                                <span class="flex items-center gap-2">
+                                    <input type="checkbox" onchange="toggleRetiro(this)" class="accent-noir w-4 h-4">
+                                    <span>Traigo uñas de otro salón (Retiro seguro)</span>
+                                </span>
+                                <span class="font-semibold text-neutral-600">+40 min · +$80</span>
+                            </label>
+                            <label
+                                class="flex items-center justify-between p-3 rounded-xl border border-neutral-200 hover:border-champagne cursor-pointer bg-cream/40">
+                                <span class="flex items-center gap-2">
+                                    <input type="checkbox" class="accent-noir w-4 h-4">
+                                    <span>Quiero subir foto extra de referencia</span>
+                                </span>
+                                <span class="text-neutral-400">Opcional</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-2">2. Selecciona Fecha y
+                            Hora disponible</label>
+                        <p class="text-[11px] text-neutral-500 mb-3">Solo se muestran bloques donde Raily tiene espacio
+                            continuo para tu servicio:</p>
+                        <div class="grid grid-cols-4 gap-2 mb-4 text-center text-xs">
+                            <div
+                                class="p-2 rounded-xl border border-neutral-200 text-neutral-400 bg-neutral-100 cursor-not-allowed">
+                                Jue 15<br><span class="text-[9px]">Lleno</span></div>
+                            <div class="p-2 rounded-xl border-2 border-noir bg-blush/50 font-semibold cursor-pointer">
+                                Vie 16<br><span class="text-[9px] text-emerald-700">3 libres</span></div>
+                            <div class="p-2 rounded-xl border border-neutral-200 hover:border-noir cursor-pointer">Sáb
+                                17<br><span class="text-[9px] text-emerald-700">2 libres</span></div>
+                            <div class="p-2 rounded-xl border border-neutral-200 hover:border-noir cursor-pointer">Lun
+                                19<br><span class="text-[9px] text-emerald-700">4 libres</span></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 text-xs">
+                            <button onclick="pickSlot(this)"
+                                class="slot-btn slot-active py-2.5 px-3 rounded-xl border border-neutral-300 font-medium transition">10:00
+                                AM</button>
+                            <button onclick="pickSlot(this)"
+                                class="slot-btn py-2.5 px-3 rounded-xl border border-neutral-300 font-medium hover:border-noir transition">01:00
+                                PM</button>
+                            <button onclick="pickSlot(this)"
+                                class="slot-btn py-2.5 px-3 rounded-xl border border-neutral-300 font-medium hover:border-noir transition">04:30
+                                PM</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs uppercase tracking-wider font-semibold">3. Tus Datos (Para tu
+                            tarjeta de lealtad)</label>
+                        <input type="text" placeholder="Tu nombre completo (ej. Sofía Morales)" value="Sofía Morales"
+                            class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-300 focus:outline-none focus:border-noir">
+                        <input type="tel" placeholder="Tu WhatsApp a 10 dígitos (ej. 782 123 6048)" value="782 555 0192"
+                            class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-300 focus:outline-none focus:border-noir">
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Anticipo y Comprobante -->
+                <div
+                    class="bg-cream p-5 rounded-2xl border border-champagne/40 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-champagne/30 pb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider">4. Apartado de Cita</span>
+                            <span class="bg-noir text-blush text-xs px-3 py-1 rounded-full font-semibold">Anticipo: $150
+                                MXN</span>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-neutral-200 text-xs space-y-1">
+                            <p class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">Transferencia
+                                SPEI · Raily</p>
+                            <p class="font-semibold text-noir">Banco: BBVA / Nu México</p>
+                            <p class="font-mono text-xs select-all bg-neutral-100 px-2 py-1 rounded">CLABE: 012 180
+                                01598234102 9</p>
+                            <p class="text-[11px] text-neutral-500">Concepto: <strong class="text-noir">Tu Nombre +
+                                    Fecha</strong></p>
+                        </div>
+
+                        <!-- Upload zone -->
+                        <div>
+                            <label class="block text-xs font-semibold mb-1.5">Sube la captura de tu comprobante
+                                (Obligatorio)*</label>
+                            <div onclick="simulateUpload()" id="upload-box"
+                                class="border-2 border-dashed border-champagneDark/60 bg-white hover:bg-blush/20 transition cursor-pointer rounded-xl p-4 text-center space-y-1">
+                                <p id="upload-icon" class="text-xl">📤</p>
+                                <p id="upload-text" class="text-xs font-medium text-noir">Haz clic para subir imagen o
+                                    PDF del pago</p>
+                                <p class="text-[10px] text-neutral-400">Se guarda de forma segura en Supabase Storage
+                                </p>
+                            </div>
+                        </div>
+
+                        <label class="flex items-start gap-2 text-[11px] text-neutral-600 cursor-pointer">
+                            <input type="checkbox" checked class="accent-noir mt-0.5">
+                            <span>Acepto las políticas de <strong>VAL ACRYLICS</strong>: 10 min de tolerancia, asistir
+                                sin acompañantes y anticipo no reembolsable.</span>
+                        </label>
+                    </div>
+
+                    <button onclick="confirmBooking()"
+                        class="w-full bg-noir text-white py-3.5 rounded-xl text-xs uppercase tracking-widest font-semibold hover:bg-neutral-800 transition shadow-md">
+                        Enviar Comprobante y Apartar Hora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== PANTALLA 3: PANEL ADMIN DE RAILY ==================== -->
+    <main id="screen-admin" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+        <div class="bg-noir text-cream p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.25em] text-blush">Panel Privado de Administración</span>
+                <h2 class="text-2xl md:text-3xl font-semibold">Hola, Raily ✨</h2>
+                <p class="text-xs text-neutral-300">Gestiona tus citas pendientes de validar, bloquea horarios y sube
+                    fotos nuevas a tu catálogo.</p>
+            </div>
+            <div class="flex gap-3 text-xs">
+                <div class="bg-white/10 px-4 py-2.5 rounded-xl text-center">
+                    <p class="text-[10px] uppercase text-neutral-300">Citas Hoy</p>
+                    <p class="text-lg font-bold text-blush">4</p>
+                </div>
+                <div class="bg-white/10 px-4 py-2.5 rounded-xl text-center">
+                    <p class="text-[10px] uppercase text-neutral-300">Por Validar SPEI</p>
+                    <p id="pending-counter" class="text-lg font-bold text-amber-300">1</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Bandeja de validación de anticipos -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-champagne/40 p-5 space-y-4">
+                <div class="flex items-center justify-between border-b pb-3">
+                    <h3 class="text-xl font-semibold">1. Citas con Comprobante Recibido</h3>
+                    <span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-medium">Bloqueo
+                        temporal en Google Calendar</span>
+                </div>
+
+                <div id="booking-card"
+                    class="p-4 rounded-2xl bg-cream border border-champagne/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span id="status-badge"
+                                class="bg-amber-200 text-amber-900 text-[10px] font-semibold px-2 py-0.5 rounded">PENDIENTE
+                                DE APROBAR</span>
+                            <span class="font-semibold text-noir">Viernes 16 Oct · 10:00 AM - 12:30 PM</span>
+                        </div>
+                        <p class="text-sm font-semibold text-noir">Cliente: Sofía Morales (782 555 0192) · <span
+                                class="text-emerald-700">Cita #4 de 5</span></p>
+                        <p class="text-neutral-600">Diseño elegido: <strong>French Almond & Chrome (Largo #2)</strong>
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <span class="underline text-noir font-medium cursor-pointer">📄 Ver captura SPEI
+                                ($150.00)</span>
+                            <span class="underline text-neutral-500 cursor-pointer">💅 Ver foto del diseño</span>
+                        </div>
+                    </div>
+                    <div id="action-buttons" class="flex sm:flex-col gap-2 w-full sm:w-auto">
+                        <button onclick="approveBooking()"
+                            class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">✓
+                            Aprobar y Confirmar</button>
+                        <button onclick="rejectBooking()"
+                            class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-medium px-4 py-2 rounded-xl transition">✕
+                            Rechazar (Liberar hora)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control rápido de Horarios y Subida al Catálogo -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl border border-champagne/40 p-5 space-y-3">
+                    <h3 class="text-xl font-semibold">2. Tus Horarios de la Semana</h3>
+                    <p class="text-xs text-neutral-500">Prende o apaga días o sincroniza bloqueos personales desde tu
+                        Google Calendar:</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between py-1.5 border-b">
+                            <span class="font-medium">Viernes 16 Oct</span>
+                            <span class="text-emerald-700 font-semibold">10:00 - 19:00 (Abierto)</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1.5 border-b">
+                            <span class="font-medium">Sábado 17 Oct</span>
+                            <span class="text-emerald-700 font-semibold">10:00 - 17:00 (Abierto)</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1.5">
+                            <span class="font-medium">Domingo 18 Oct</span>
+                            <span class="text-rose-600 font-semibold">Cerrado / Descanso</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blush/50 rounded-2xl border border-champagne/50 p-5 space-y-3">
+                    <h3 class="text-xl font-semibold">3. Subir Nuevo Diseño al Catálogo</h3>
+                    <p class="text-xs text-neutral-600">¿Terminaste un set increíble? Súbelo en 10 segundos y aparecerá
+                        en la web con su botón de agenda:</p>
+                    <input type="text" placeholder="Nombre (ej. Cat Eye Burgundy)"
+                        class="w-full px-3 py-2 text-xs rounded-lg border bg-white">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" placeholder="Precio ($520)"
+                            class="w-full px-3 py-2 text-xs rounded-lg border bg-white">
+                        <input type="text" placeholder="Tiempo (2.5 hrs)"
+                            class="w-full px-3 py-2 text-xs rounded-lg border bg-white">
+                    </div>
+                    <button
+                        class="w-full bg-noir text-white py-2.5 rounded-xl text-xs uppercase tracking-wider font-medium">+
+                        Publicar en el Catálogo</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchScreen(screen) {
+            ['catalogo', 'agenda', 'admin'].forEach(s => {
+                document.getElementById('screen-' + s).classList.add('hidden');
+                const btn = document.getElementById('btn-' + s);
+                btn.className = 'px-3 py-1.5 rounded-md font-medium transition text-[11px] text-white hover:bg-white/10';
+            });
+            document.getElementById('screen-' + screen).classList.remove('hidden');
+            document.getElementById('btn-' + screen).className = 'px-3 py-1.5 rounded-md font-medium transition text-[11px] bg-blush text-noir';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectDesign(title, price, duration) {
+            document.getElementById('selected-service-label').textContent = title;
+            document.getElementById('selected-service-meta').textContent = `Total est: $${price} MXN · Duración: ${duration}`;
+            switchScreen('agenda');
+        }
+
+        function pickSlot(btn) {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('slot-active'));
+            btn.classList.add('slot-active');
+        }
+
+        function simulateUpload() {
+            document.getElementById('upload-icon').textContent = '✅';
+            document.getElementById('upload-text').innerHTML = '<strong class="text-emerald-700">comprobante_spei_sofia.jpg cargado</strong>';
+        }
+
+        function confirmBooking() {
+            simulateUpload();
+            switchScreen('admin');
+        }
+
+        function approveBooking() {
+            const badge = document.getElementById('status-badge');
+            badge.className = 'bg-emerald-200 text-emerald-900 text-[10px] font-semibold px-2 py-0.5 rounded';
+            badge.textContent = '✓ CONFIRMADA EN GOOGLE CALENDAR';
+            document.getElementById('pending-counter').textContent = '0';
+            document.getElementById('action-buttons').innerHTML = '<a href="https://wa.me/527821236048" target="_blank" class="bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl text-center">📲 Mandar confirmación por WhatsApp</a>';
+        }
+
+        function rejectBooking() {
+            const badge = document.getElementById('status-badge');
+            badge.className = 'bg-rose-200 text-rose-900 text-[10px] font-semibold px-2 py-0.5 rounded';
+            badge.textContent = '✕ RECHAZADA · HORARIO LIBERADO';
+            document.getElementById('pending-counter').textContent = '0';
+        }
+    </script>
+</body>
+
+</html>
